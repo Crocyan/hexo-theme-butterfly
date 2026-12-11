@@ -319,6 +319,7 @@ aside:
     # If set 0 will show all
     limit: 40
     color: false
+    custom_colors:
     # Order of tags, random/name/length
     orderby: random
     # Sort of order. 1, asc for ascending; -1, desc for descending
@@ -426,7 +427,6 @@ copy:
     enable: false
     limit_count: 150
 
-# Need to install the hexo-wordcount plugin
 wordcount:
   enable: false
   # Display the word count of the article in post meta
@@ -441,6 +441,16 @@ busuanzi:
   site_uv: true
   site_pv: true
   page_pv: true
+  # Some third-party providers look for different element IDs/classes.
+  # Leave blank to keep the default busuanzi IDs (`busuanzi_value_*`).
+  element_id:
+    site_uv:
+    site_pv:
+    page_pv:
+  element_class:
+    site_uv:
+    site_pv:
+    page_pv:
 
 # --------------------------------------
 # Math
@@ -501,7 +511,9 @@ search:
   docsearch:
     appId:
     apiKey:
-    indexName:
+    # DocSearch v4/v5 index list. Accepts a string, a list of index names,
+    # or a list of { name, searchParameters } objects.
+    indices:
     option:
 
 # --------------------------------------
@@ -651,6 +663,7 @@ artalk:
   site:
   # Use Artalk visitor count as the page view count
   visitor: false
+  vote: false
   option:
 
 # --------------------------------------
@@ -658,7 +671,7 @@ artalk:
 # --------------------------------------
 
 chat:
-  # Choose: chatra/tidio/crisp
+  # Choose: chatra/tidio/crisp/knocket
   # Leave it empty if you don't need chat
   use:
   # Chat Button [recommend]
@@ -678,6 +691,10 @@ tidio:
 # https://crisp.chat/en/
 crisp:
   website_id:
+
+# https://trtc.io/solutions/knocket
+knocket:
+  identifier:
 
 # --------------------------------------
 # Analysis
@@ -939,6 +956,10 @@ mermaid:
   theme:
     light: default
     dark: dark
+  # Enable "Open in New Tab" button to view diagram in a separate window
+  open_in_new_tab: true
+  # Enable zoom and pan interactions on diagrams
+  zoom_pan: true
 
 # chartjs
 # see https://www.chartjs.org/docs/latest/
@@ -983,11 +1004,6 @@ pjax:
   # Exclude the specified pages from pjax, such as '/music/'
   exclude:
     # - /xxxxxx/
-
-# Inject the css and script (aplayer/meting)
-aplayerInject:
-  enable: false
-  per_page: true
 
 # Snackbar - Toast Notification
 # https://github.com/polonel/SnackBar
@@ -1079,8 +1095,6 @@ CDN:
     # activate_power_mode:
     # algolia_js:
     # algolia_search:
-    # aplayer_css:
-    # aplayer_js:
     # artalk_css:
     # artalk_js:
     # blueimp_md5:
@@ -1113,7 +1127,6 @@ CDN:
     # mathjax:
     # medium_zoom:
     # mermaid:
-    # meting_js:
     # prismjs_autoloader:
     # prismjs_js:
     # prismjs_lineNumber_js:
